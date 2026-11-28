@@ -4,9 +4,11 @@ layout: homepage
 
 ## About Me
 
-Hi, I'm **Yifei Liang**, a Ph.D. student in cyberspace security at **Sun Yat-sen University**, advised by **Li Shen**. I'm also part of the joint AI training program with **Shenzhen Loop Area Institute**. I received my B.Sc. in Mathematics and Applied Mathematics from Sun Yat-sen University in 2025.
+Hi, I'm **Yifei Liang**, a Ph.D. student at **Sun Yat-sen University**, advised by **Li Shen**. I participate in a joint doctoral training program with **Shenzhen Loop Area Institute**. I received my B.Sc. in Mathematics and Applied Mathematics from Sun Yat-sen University in 2025.
 
-I work on distributed learning, stochastic optimization, and machine learning theory. I'm especially interested in how training algorithms can use less communication while still converging efficiently and generalizing well. I have published two papers at top-tier AI conferences.
+I work on distributed learning, stochastic optimization, and machine learning theory. I'm especially interested in how training algorithms can use less computation and communication while still converging efficiently and generalizing well.
+
+I am the first author of **two papers accepted at NeurIPS 2026**, one **Spotlight** and one **Poster**.
 
 ## Research Interests
 
