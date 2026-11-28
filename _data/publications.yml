@@ -1,5 +1,5 @@
 main:
-  - title: "Sparse Updates Generalize Better Than Optimization: Stability Analysis for Randomized Subspace Descent"
+  - title: "Sparse Updates Degrade Generalization More Mildly Than Optimization: Stability Analysis for Randomized Subspace Descent"
     authors: "<strong>Yifei Liang</strong>, Yan Sun, Yifei Cheng, Haobo Fu, Xiaochun Cao, Li Shen"
     conference: NeurIPS 2026
     notes: Spotlight
