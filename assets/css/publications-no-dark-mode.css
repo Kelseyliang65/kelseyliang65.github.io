@@ -73,3 +73,14 @@ blockquote { background: var(--global-bg-color); border-left: 2px solid var(--gl
 .publications ol.bibliography li div.abstract.hidden.open { border-color: var(--global-text-color); }
 
 .publications ol.bibliography li .teaser { border-radius: 8px; box-shadow: 3px 3px 6px #888; height: 123px; width: 270px; margin-top: 5px; margin-left: 5px; margin-bottom: 5px; object-fit: cover; }
+
+/* Publication thumbnails preserve the full scientific figure. */
+.publications .pub-row { align-items: flex-start; gap: 1.25rem; }
+.publications .pub-thumbnail { flex: 0 0 180px; max-width: 100%; }
+.publications .pub-thumbnail-image { display: block; width: 100%; height: auto; background: #fff; border-radius: 4px; }
+.publications .pub-details { flex: 1; min-width: 0; }
+
+@media screen and (max-width: 600px) {
+  .publications .pub-row { flex-direction: column; gap: 0.75rem; }
+  .publications .pub-thumbnail { flex-basis: auto; width: min(100%, 320px); }
+}

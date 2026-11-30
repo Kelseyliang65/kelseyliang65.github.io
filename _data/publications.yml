@@ -3,6 +3,10 @@ main:
     authors: "<strong>Yifei Liang</strong>, Yan Sun, Yifei Cheng, Haobo Fu, Xiaochun Cao, Li Shen"
     conference: NeurIPS 2026
     notes: Spotlight
+    image: /assets/img/rsd-thumbnail.png
+    image_alt: Projection geometry for gradient, randomized coordinate, block coordinate, and stochastic subspace descent.
+    image_width: 320
+    image_height: 256
     page: https://neurips.cc/virtual/2026/loc/sydney/poster/148588
     description: Stability-based generalization guarantees for randomized subspace descent, covering gradient, coordinate, block, and subspace updates.
 
@@ -10,5 +14,9 @@ main:
     authors: "<strong>Yifei Liang</strong>, Peng Wang, Yan Sun, Yingqi Liu, Xiaoyan Wang, Xiaochun Cao, Li Shen"
     conference: NeurIPS 2026
     notes: Poster
+    image: /assets/img/error-feedback-thumbnail.png
+    image_alt: Error feedback with a residual buffer and coupled runs for stability and generalization analysis.
+    image_width: 1280
+    image_height: 896
     page: https://neurips.cc/virtual/2026/loc/sydney/poster/149408
     description: An on-average stability analysis of error feedback in compressed and distributed learning, connecting EF-SGD with DiLoCo-EF.

@@ -8,14 +8,16 @@
 <li>
 <div class="pub-row">
   {% if link.image %}
-  <div class="col-sm-3 abbr" style="position: relative;padding-right: 15px;padding-left: 15px;">
-    <img src="{{ link.image }}" class="teaser img-fluid z-depth-1" style="width=100;height=40%">
+  <div class="pub-thumbnail">
+    <a href="{{ link.image | relative_url }}" target="_blank" rel="noopener" title="View full-size figure">
+      <img src="{{ link.image | relative_url }}" class="pub-thumbnail-image" alt="{{ link.image_alt | default: link.title | escape }}" width="{{ link.image_width }}" height="{{ link.image_height }}" loading="lazy" decoding="async">
+    </a>
     {% if link.conference_short %} 
     <abbr class="badge">{{ link.conference_short }}</abbr>
     {% endif %}
   </div>
   {% endif %}
-  <div class="col-sm-9" style="position: relative;padding-right: 15px;padding-left: {% if link.image %}20px{% else %}0{% endif %};">
+  <div class="pub-details">
       <div class="title">{% if link.pdf or link.page %}<a href="{{ link.pdf | default: link.page }}">{{ link.title }}</a>{% else %}{{ link.title }}{% endif %}</div>
       {% if link.authors %}
       <div class="author">{{ link.authors }}</div>
