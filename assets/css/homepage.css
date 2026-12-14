@@ -182,7 +182,11 @@ h3 a { color: inherit; }
   cursor: zoom-in;
 }
 .figure:hover { border-color: var(--accent); }
-.figure img { width: 100%; aspect-ratio: 5 / 4; height: auto; display: block; object-fit: contain; }
+.figure img { width: 100%; height: auto; display: block; object-fit: contain; }
+/* On narrow screens the PNG dimensions reserve the actual figure height before download. */
+@media (min-width: 38.01rem) {
+  .figure img { aspect-ratio: 5 / 4; }
+}
 
 dl { margin-top: 1.375rem; row-gap: 1rem; }
 dt { font-weight: 600; color: var(--ink); }
@@ -270,7 +274,6 @@ dialog img { display: block; margin: 1rem auto; width: 96%; max-height: 74vh; ob
   .venue { gap: .4rem; font-size: .875rem; }
   .resources a { min-height: 2rem; }
   .figure { width: min(100%, 20rem); justify-self: center; }
-  .figure img { aspect-ratio: auto; }
   dl { grid-template-columns: 1fr; margin-top: 1.125rem; row-gap: .125rem; }
   dt:not(:first-child) { margin-top: .875rem; }
   .records dt { font-size: .9375rem; }
