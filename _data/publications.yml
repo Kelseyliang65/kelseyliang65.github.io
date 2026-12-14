@@ -4,6 +4,7 @@ main:
     conference: NeurIPS 2026
     notes: Spotlight
     image: /assets/img/rsd-thumbnail.png
+    full_image: /assets/img/rsd-figure.png
     image_alt: Projection geometry for gradient, randomized coordinate, block coordinate, and stochastic subspace descent.
     image_width: 320
     image_height: 256

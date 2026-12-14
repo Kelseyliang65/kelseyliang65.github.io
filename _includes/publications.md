@@ -1,60 +1,39 @@
-<h2 id="publications" style="margin: 2px 0px -15px;">Selected Research</h2>
-
-<div class="publications">
-<ol class="bibliography">
-
-{% for link in site.data.publications.main %}
-
-<li>
-<div class="pub-row">
-  {% if link.image %}
-  <div class="pub-thumbnail">
-    <a href="{{ link.image | relative_url }}" target="_blank" rel="noopener" title="View full-size figure">
-      <img src="{{ link.image | relative_url }}" class="pub-thumbnail-image" alt="{{ link.image_alt | default: link.title | escape }}" width="{{ link.image_width }}" height="{{ link.image_height }}" loading="lazy" decoding="async">
-    </a>
-    {% if link.conference_short %} 
-    <abbr class="badge">{{ link.conference_short }}</abbr>
-    {% endif %}
-  </div>
-  {% endif %}
-  <div class="pub-details">
-      <div class="title">{% if link.pdf or link.page %}<a href="{{ link.pdf | default: link.page }}">{{ link.title }}</a>{% else %}{{ link.title }}{% endif %}</div>
-      {% if link.authors %}
-      <div class="author">{{ link.authors }}</div>
-      {% elsif link.collaborators %}
-      <div class="author">With {{ link.collaborators }}.</div>
-      {% endif %}
-      <div class="periodical"><em>{{ link.conference }}</em>
-      </div>
-    <div class="links">
-      {% if link.pdf %} 
-      <a href="{{ link.pdf }}" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">PDF</a>
-      {% endif %}
-      {% if link.code %} 
-      <a href="{{ link.code }}" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">Code</a>
-      {% endif %}
-      {% if link.page %} 
-      <a href="{{ link.page }}" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">Paper Page</a>
-      {% endif %}
-      {% if link.bibtex %} 
-      <a href="{{ link.bibtex }}" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">BibTex</a>
-      {% endif %}
-      {% if link.notes %} 
-      <strong> <i style="color:#e74d3c">{{ link.notes }}</i></strong>
-      {% endif %}
-      {% if link.others %} 
-      {{ link.others }}
-      {% endif %}
+<section id="publications" aria-labelledby="publications-heading">
+  <h2 id="publications-heading">Selected Publications</h2>
+  {% for paper in site.data.publications.main %}
+  {% assign destination = paper.page | default: paper.pdf %}
+  <article class="paper{% unless paper.image %} no-figure{% endunless %}">
+    <div class="venue">
+      <span>{{ paper.conference | escape }}</span>
+      {% if paper.notes %}<span class="distinction{% if paper.notes == 'Spotlight' %} spotlight{% endif %}">{{ paper.notes | escape }}</span>{% endif %}
     </div>
-    {% if link.description %}
-    <p style="margin: 0.4rem 0 0;">{{ link.description }}</p>
+    <h3>{% if destination %}<a href="{{ destination }}">{% endif %}{{ paper.title | escape }}{% if destination %}</a>{% endif %}</h3>
+    {% if paper.authors %}
+    {% assign byline = paper.authors | split: ', ' %}
+    <p class="authors">{% for author in byline %}<span>{{ author }}</span>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+    {% elsif paper.collaborators %}
+    <p class="authors">With {{ paper.collaborators }}.</p>
     {% endif %}
-  </div>
-</div>
-</li>
-<br>
-
-{% endfor %}
-
-</ol>
-</div>
+    {% if paper.image %}
+    <a class="figure" href="{{ paper.full_image | default: paper.image | relative_url }}" target="_blank" rel="noopener" aria-label="Enlarge figure for {{ paper.title | escape }}">
+      <img src="{{ paper.image | relative_url }}"
+           {% if paper.full_image %}srcset="{{ paper.image | relative_url }} 1x, {{ paper.full_image | relative_url }} 2x"{% endif %}
+           alt="{{ paper.image_alt | default: paper.title | escape }}" width="{{ paper.image_width }}" height="{{ paper.image_height }}" decoding="async">
+    </a>
+    {% endif %}
+    {% if paper.description %}<p class="summary">{{ paper.description | escape }}</p>{% endif %}
+    <div class="resources">
+      {% if paper.page %}
+      <a href="{{ paper.page }}" target="_blank" rel="noopener" aria-label="Paper page for {{ paper.title | escape }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2.5H5v19h14v-14zM14 2.5v5h5M9 12h6m-6 4h5"/></svg>
+        Paper page
+      </a>
+      {% endif %}
+      {% if paper.pdf %}<a href="{{ paper.pdf }}">PDF</a>{% endif %}
+      {% if paper.code %}<a href="{{ paper.code }}">Code</a>{% endif %}
+      {% if paper.bibtex %}<a href="{{ paper.bibtex }}">BibTeX</a>{% endif %}
+      {% if paper.others %}{{ paper.others }}{% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</section>
